@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>政佑的專業 KYC 系統</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; background: #f8f9fa; padding: 15px; margin: 0; }
+        .card { background: white; border-radius: 20px; padding: 25px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); max-width: 500px; margin: auto; border: 1px solid #eee; }
+        h1 { color: #1a73e8; font-size: 1.6rem; text-align: center; margin-bottom: 25px; }
+        .item { margin-bottom: 20px; }
+        label { display: block; font-weight: 600; color: #333; margin-bottom: 10px; font-size: 16px; }
+        input, select, textarea { width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 16px; box-sizing: border-box; transition: 0.3s; }
+        input:focus { border-color: #1a73e8; outline: none; }
+        .check-box { display: flex; align-items: center; margin-bottom: 12px; font-size: 16px; }
+        input[type="checkbox"] { width: 22px; height: 22px; margin-right: 12px; }
+        .btn { background: linear-gradient(135deg, #1a73e8, #1557b0); color: white; border: none; padding: 18px; width: 100%; border-radius: 12px; font-size: 18px; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>📋 數位客戶需求分析</h1>
+    
+    <div class="item">
+        <label>👤 客戶姓名 / 稱呼</label>
+        <input type="text" placeholder="輸入客戶姓名">
+    </div>
+
+    <div class="item">
+        <label>📊 年收預計 (參考從人因素)</label>
+        <select>
+            <option>請選擇範圍</option>
+            <option>50萬以下</option>
+            <option>50-100萬</option>
+            <option>100-200萬</option>
+            <option>200萬以上</option>
+        </select>
+    </div>
+
+    <div class="item">
+        <label>🎯 優先強化需求 (多選)</label>
+        <label class="check-box"><input type="checkbox"> 雙實支實付醫療</label>
+        <label class="check-box"><input type="checkbox"> 重大傷病 / 癌症</label>
+        <label class="check-box"><input type="checkbox"> 退休理財 / 資產傳承</label>
+    </div>
+
+    <div class="item">
+        <label>📝 諮詢筆記</label>
+        <textarea rows="3" placeholder="紀錄家庭狀況、現有保單重點..."></textarea>
+    </div>
+
+    <button class="btn" onclick="alert('恭喜！這是你的第一個數位工具！')">確認儲存</button>
+</div>
+
+</body>
+</html>
