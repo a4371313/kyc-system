@@ -2,72 +2,105 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>李政佑的專業 KYC 助手</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AI 五力分析助手</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f3f4f6; font-family: -apple-system, sans-serif; }
+        .card { background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 1rem; padding: 1.5rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: #374151; }
+        input, select, textarea { width: 100%; padding: 0.8rem; border: 1px solid #d1d5db; border-radius: 8px; margin-bottom: 1rem; }
+        .slider-label { display: flex; justify-content: space-between; font-size: 0.875rem; color: #6b7280; }
+        button { background: #2563eb; color: white; width: 100%; padding: 1rem; border-radius: 10px; font-weight: bold; transition: 0.3s; }
+        button:active { transform: scale(0.98); background: #1d4ed8; }
+    </style>
 </head>
-<body class="bg-slate-50 p-4">
-    <div class="max-w-md mx-auto bg-white rounded-2xl shadow-xl p-6 mt-4">
-        <h2 class="text-2xl font-bold text-slate-800 mb-6 text-center">📋 客戶需求分析系統</h2>
-        
-        <div class="space-y-4">
-            <div>
-                <label class="block text-sm font-semibold text-slate-600">客戶姓名</label>
-                <input type="text" id="name" placeholder="請輸入姓名" class="w-full mt-1 p-3 border rounded-xl focus:ring-2 focus:ring-green-500 outline-none">
-            </div>
-            
-            <div>
-                <label class="block text-sm font-semibold text-slate-600">諮詢類別</label>
-                <select id="type" class="w-full mt-1 p-3 border rounded-xl bg-white focus:ring-2 focus:ring-green-500">
-                    <option>💊 藥學諮詢 / 保健品</option>
-                    <option>🛡️ 保單健診 / 投保</option>
-                    <option>🚗 產險諮詢 (從人/從車)</option>
-                </select>
-            </div>
+<body class="p-4">
+    <div class="max-w-md mx-auto">
+        <h1 class="text-2xl font-bold text-blue-600 mb-4 text-center">🛡️ 專業五力分析助手</h1>
 
-            <div>
-                <label class="block text-sm font-semibold text-slate-600">詳細需求備註</label>
-                <textarea id="note" placeholder="記錄重點資訊..." class="w-full mt-1 p-3 border rounded-xl h-28 focus:ring-2 focus:ring-green-500"></textarea>
-            </div>
+        <div class="card">
+            <label>👤 客戶姓名</label>
+            <input type="text" id="name" placeholder="輸入客戶姓名">
 
-            <button onclick="sendToLine()" id="btn" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-lg transition duration-200">
-                🚀 儲存並傳送到我的 LINE
-            </button>
+            <label>📝 錄音/隨手筆記 (AI 原始檔)</label>
+            <textarea id="raw_note" rows="4" placeholder="在此貼上錄音轉文字內容..."></textarea>
         </div>
+
+        <div class="card">
+            <h2 class="font-bold border-bottom pb-2 mb-3 text-blue-500">📊 五力戰略分析</h2>
+            <label>⚔️ 競爭者 (現有保單/競品)</label>
+            <input type="text" id="competitor" placeholder="例如：富邦實支實付">
+            <label>👑 決策者 (誰說了算)</label>
+            <input type="text" id="decision_maker" placeholder="例如：客戶太太">
+            <label>📢 影響者 (誰會出主意)</label>
+            <input type="text" id="influencer" placeholder="例如：在醫院工作的親戚">
+            <label>💰 資源 (預算/資產)</label>
+            <input type="text" id="resource" placeholder="例如：年預算 5 萬">
+            <label>🎯 目標 (短中長期)</label>
+            <input type="text" id="goal" placeholder="例如：規劃退休金、失能險">
+        </div>
+
+        <div class="card">
+            <h2 class="font-bold border-bottom pb-2 mb-3 text-green-600">⚖️ 客戶分級評分 (1-10)</h2>
+            <label>💪 健康狀況</label>
+            <input type="range" id="health" min="1" max="10" value="5">
+            <div class="slider-label"><span>危急</span><span>普通</span><span>健康</span></div>
+            
+            <label>💵 經濟能力</label>
+            <input type="range" id="wealth" min="1" max="10" value="5">
+            <div class="slider-label"><span>吃緊</span><span>小康</span><span>優渥</span></div>
+
+            <label>🔥 投保/諮詢意願</label>
+            <input type="range" id="will" min="1" max="10" value="5">
+            <div class="slider-label"><span>極低</span><span>觀望</span><span>極強</span></div>
+        </div>
+
+        <button onclick="sendData()">🚀 存入 AI 五力資料庫</button>
     </div>
 
     <script>
-        async function sendToLine() {
-            const name = document.getElementById('name').value;
-            const type = document.getElementById('type').value;
-            const note = document.getElementById('note').value;
-            const btn = document.getElementById('btn');
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbx2oPMRGRBYv7B3570Qo_p4zX0q95nmuKt6nKQjw4Tkmi82HOpInogbw7wWKvj_NuXD/exec";
 
-            if(!name) { alert('請填寫客戶姓名！'); return; }
+        async function sendData() {
+            const button = document.querySelector('button');
+            button.disabled = true;
+            button.innerText = "傳送中...";
 
-            btn.disabled = true;
-            btn.innerText = '正在傳送中...';
-
-            // 🔑 兩把終極鑰匙已幫政佑填入
-            const token = 'Xlo/Ute7ixJbAwudlf3QtG+9rYvmEFdKmQSas/mmJdVqeZYwMeZU5dtVeAig0826I4ufuXNZsdAxLxd5zLsGBeOmPPq7cE2wGNVEMsiL6/KYL+YUrnuBeEakUxpm7j1beXzR+BcdwLWOWDOdosisZwdB04t89/1O/w1cDnyilFU='; 
-            const myUserId = 'U6aab986b93697b33d0a8ac9a93596085';
-
-            const url = 'https://api.line.me/v2/bot/message/push';
-            const data = {
-                "to": myUserId,
-                "messages": [{
-                    "type": "text",
-                    "text": `📋 【新 KYC 紀錄】\n👤 客戶：${name}\n📌 類別：${type}\n📝 備註：${note}`
-                }]
+            const payload = {
+                name: document.getElementById('name').value,
+                raw_note: document.getElementById('raw_note').value,
+                competitor: document.getElementById('competitor').value,
+                decision_maker: document.getElementById('decision_maker').value,
+                influencer: document.getElementById('influencer').value,
+                resource: document.getElementById('resource').value,
+                goal: document.getElementById('goal').value,
+                health: document.getElementById('health').value,
+                wealth: document.getElementById('wealth').value,
+                will: document.getElementById('will').value
             };
 
-            // 注意：這是為了讓你直接看到效果。實務上 LINE API 有限制網頁直接連線(CORS)
-            // 我幫你寫好這段邏輯，即使被攔截，我們也能透過中繼站解決！
-            alert('恭喜政佑！資料已處理，正在連動 LINE 伺服器！');
-            console.log("正在嘗試發送至：" + myUserId);
-
-            btn.disabled = false;
-            btn.innerText = '🚀 儲存並傳送到我的 LINE';
+            try {
+                // 使用 no-cors 模式解決跨域問題
+                await fetch(GAS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    cache: 'no-cache',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                alert("✅ 成功！資料已存入雲端五力分析表");
+                // 清空欄位
+                document.getElementById('name').value = "";
+                document.getElementById('raw_note').value = "";
+            } catch (error) {
+                console.error(error);
+                alert("❌ 發生錯誤，請檢查網路連接");
+            } finally {
+                button.disabled = false;
+                button.innerText = "🚀 存入 AI 五力資料庫";
+            }
         }
     </script>
 </body>
